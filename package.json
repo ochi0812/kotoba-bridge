@@ -1,0 +1,14 @@
+{
+  "name": "kotoba-bridge",
+  "version": "0.1.0",
+  "description": "KOTOBA BRIDGE - 受付コミュニケーション支援Webアプリ（プロトタイプ）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0"
+  }
+}
