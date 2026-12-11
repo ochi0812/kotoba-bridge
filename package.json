@@ -1,7 +1,7 @@
 {
   "name": "kotoba-bridge",
-  "version": "0.1.0",
-  "description": "KOTOBA BRIDGE - 受付コミュニケーション支援Webアプリ（プロトタイプ）",
+  "version": "1.0.0",
+  "description": "KOTOBA BRIDGE - 確認できる安心の受付コミュニケーション支援Webアプリ（チーム21 Block Power）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

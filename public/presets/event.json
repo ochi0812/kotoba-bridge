@@ -1,0 +1,304 @@
+{
+  "id": "library",
+  "icon": "📚",
+  "name": {
+    "ja": "図書館カウンター受付",
+    "easy-ja": "としょかん うけつけ",
+    "en": "Library Service Desk",
+    "zh": "图书馆服务台"
+  },
+  "placeholders": {
+    "time": "例: 返却期限 2週間後 / 閉館 20:00",
+    "place": "例: 2階 静寂閲覧室 / 1階 書架B",
+    "note": "例: 学生証または利用カードが必要",
+    "staffInput": "案内文を入力（例: 本は5冊まで、2週間借りられます）"
+  },
+  "presetGuides": [
+    {
+      "id": "lib-borrow",
+      "icon": "📖",
+      "title": "本の貸出ルール・期間",
+      "ja": "本は1人5冊まで、2週間借りられます。学生証または利用カードをご提示ください。",
+      "easy-ja": "ほんは 5さつ まで 2しゅうかん かりられます。カード を みせて ください。",
+      "easy-ja-html": "<ruby>本<rt>ほん</rt></ruby>は 5<ruby>冊<rt>さつ</rt></ruby> まで 2<ruby>週間<rt>しゅうかん</rt></ruby> かりられます。カード を <ruby>見<rt>み</rt></ruby>せて ください。",
+      "en": "You may borrow up to 5 books for 2 weeks. Please show your student ID or library card.",
+      "zh": "每人最多可借阅5本书，借期2周。请出示学生证或借书证。",
+      "verify": {
+        "time": "貸出期間：2週間",
+        "place": "1階 総合カウンター",
+        "note": "上限5冊・利用カード提示"
+      }
+    },
+    {
+      "id": "lib-return",
+      "icon": "📥",
+      "title": "返却方法・返却ポスト",
+      "ja": "返却は1階カウンター、または閉館後は入口横の返却ポストをご利用ください。",
+      "easy-ja": "ほんを かえすときは 1かい カウンター です。しまっているときは いりぐちの ポストに いれてください。",
+      "easy-ja-html": "<ruby>本<rt>ほん</rt></ruby>を かえすときは 1<ruby>階<rt>かい</rt></ruby> カウンター です。しまっているときは <ruby>入口<rt>いりぐち</rt></ruby>の ポストに いれてください。",
+      "en": "Please return books at the 1st-floor desk, or use the return drop box next to the entrance after closing.",
+      "zh": "还书请到1楼服务台；闭馆后请投入入口旁的还书箱。",
+      "verify": {
+        "time": "閉館後は返却ポスト可",
+        "place": "1階カウンター / 入口横ポスト",
+        "note": "カード不要で返却可能"
+      }
+    },
+    {
+      "id": "lib-study",
+      "icon": "🪑",
+      "title": "閲覧席・自習室のご案内",
+      "ja": "個人で集中して学習する静寂エリアは2階、会話できるグループ席は1階奥です。",
+      "easy-ja": "ひとりで しずかに べんきょうする せきは 2かい です。はなせる せきは 1かい おく です。",
+      "easy-ja-html": "ひとりで しずかに <ruby>勉強<rt>べんきょう</rt></ruby>する <ruby>席<rt>せき</rt></ruby>は 2<ruby>階<rt>かい</rt></ruby> です。<ruby>話<rt>はな</rt></ruby>せる <ruby>席<rt>せき</rt></ruby>は 1<ruby>階<rt>かい</rt></ruby> <ruby>奥<rt>おく</rt></ruby> です。",
+      "en": "The quiet study area is on the 2nd floor. Group tables where you can talk are at the back of the 1st floor.",
+      "zh": "2楼是安静自习区，1楼深处是可以交流的小组学习区。",
+      "verify": {
+        "time": "20:00 閉館",
+        "place": "静寂席：2階 / グループ席：1階奥",
+        "note": "予約不要・無料"
+      }
+    },
+    {
+      "id": "lib-search",
+      "icon": "🔎",
+      "title": "資料検索・レファレンス",
+      "ja": "お探しの本は検索端末で調べられます。見つからない場合はカウンターでお調べします。",
+      "easy-ja": "さがしている ほんは パソコンで しらべられます。わからないときは ここで しらべます。",
+      "easy-ja-html": "さがしている <ruby>本<rt>ほん</rt></ruby>は パソコンで <ruby>調<rt>しら</rt></ruby>べられます。わからないときは ここで <ruby>調<rt>しら</rt></ruby>べます。",
+      "en": "You can search for books on the catalog terminals. If you cannot find a title, we will look it up for you at the desk.",
+      "zh": "您可以使用检索电脑查找图书。如果找不到，我们可以在服务台帮您查询。",
+      "verify": {
+        "time": "",
+        "place": "1階 検索コーナー・カウンター",
+        "note": "書名や著者名がわかるとスムーズです"
+      }
+    },
+    {
+      "id": "lib-wifi",
+      "icon": "📶",
+      "title": "Wi-Fi・電源席のご案内",
+      "ja": "館内は無料Wi-Fiが利用できます。電源付き座席は2階窓側にご用意しています。",
+      "easy-ja": "むりょう Wi-Fi が つかえます。コンセントが ある せきは 2かい の まどがわ です。",
+      "easy-ja-html": "<ruby>無料<rt>むりょう</rt></ruby> Wi-Fi が つかえます。コンセントが ある <ruby>席<rt>せき</rt></ruby>は 2<ruby>階<rt>かい</rt></ruby> の <ruby>窓側<rt>まどがわ</rt></ruby> です。",
+      "en": "Free Wi-Fi is available inside the library. Seats with power outlets are along the 2nd-floor windows.",
+      "zh": "馆内提供免费Wi-Fi，带电源插座的座位位于2楼靠窗一侧。",
+      "verify": {
+        "time": "",
+        "place": "2階 窓側席",
+        "note": "無料Wi-Fi・電源利用可"
+      }
+    }
+  ],
+  "visitorCards": [
+    {
+      "id": "understood",
+      "icon": "👍",
+      "ja": "わかりました",
+      "easy-ja": "わかりました",
+      "easy-ja-html": "わかりました",
+      "en": "I understand",
+      "zh": "我明白了"
+    },
+    {
+      "id": "repeat",
+      "icon": "🔁",
+      "ja": "もう一度お願いします",
+      "easy-ja": "もういちど おねがいします",
+      "easy-ja-html": "もう<ruby>一度<rt>いちど</rt></ruby> お<ruby>願<rt>ねが</rt></ruby>いします",
+      "en": "Please say it again",
+      "zh": "请再说一遍",
+      "isRepeatRequest": true
+    },
+    {
+      "id": "write-down",
+      "icon": "✍️",
+      "ja": "文字（筆談）で確認したい",
+      "easy-ja": "もじ で みたい",
+      "easy-ja-html": "<ruby>文字<rt>もじ</rt></ruby> で <ruby>見<rt>み</rt></ruby>たい",
+      "en": "Please show it in text",
+      "zh": "请用文字显示给我看"
+    },
+    {
+      "id": "where-next",
+      "icon": "🗺️",
+      "ja": "館内マップを見たい",
+      "easy-ja": "としょかん の ちず を みたい",
+      "easy-ja-html": "<ruby>図書館<rt>としょかん</rt></ruby> の <ruby>地図<rt>ちず</rt></ruby> を <ruby>見<rt>み</rt></ruby>たい",
+      "en": "Show library floor map",
+      "zh": "查看馆内地图",
+      "opensMap": true
+    }
+  ],
+  "map": {
+    "title": {
+      "ja": "🗺️ 図書館フロア案内マップ",
+      "easy-ja": "🗺️ としょかん の ちず",
+      "en": "🗺️ Library Floor Guide Map",
+      "zh": "🗺️ 图书馆楼层导览图"
+    },
+    "guideText": {
+      "ja": "現在地は【1階 総合カウンター】です。資料検索端末は正面、静寂閲覧室と電源席は2階にあります。",
+      "easy-ja": "いま いる ところは【1かい カウンター】です。ほんを さがす パソコンは まえ、しずかな せきは 2かい です。",
+      "en": "You are here: [1F Service Desk]. Search terminals are ahead; quiet study seats with power are on the 2nd floor.",
+      "zh": "您现在的位置是【1楼 综合服务台】。检索电脑在正前方，安静自习区和电源座位在2楼。"
+    },
+    "zones": [
+      {
+        "x": 35,
+        "y": 35,
+        "w": 280,
+        "h": 210,
+        "fill": "#dbeafe",
+        "stroke": "#2563eb",
+        "titleColor": "#1e3a8a",
+        "title": {
+          "ja": "1階（受付・書架・グループ）",
+          "easy-ja": "1かい（うけつけ・ほん）",
+          "en": "1F (Desk, Stacks & Group)",
+          "zh": "1楼（服务台・书架・交流区）"
+        },
+        "rooms": [
+          {
+            "x": 55,
+            "y": 82,
+            "w": 240,
+            "h": 62,
+            "fill": "#ffffff",
+            "stroke": "#3b82f6",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "検索端末・一般書架",
+              "easy-ja": "けんさく パソコン・ほん",
+              "en": "Catalog Terminals & Stacks",
+              "zh": "检索终端与普通书架"
+            },
+            "sub": {
+              "ja": "奥にグループ学習席あり",
+              "easy-ja": "おく に グループせき",
+              "en": "Group study area in back",
+              "zh": "深处设有小组学习区"
+            },
+            "id": "lib-room-stacks",
+            "directions": {
+              "ja": "総合カウンターの正面に検索用パソコンがあり、その奥が一般書架とグループ学習席です。",
+              "easy-ja": "カウンター の まえ に けんさく パソコン が あります。おく に ほん と はなせる せき が あります。",
+              "en": "Catalog terminals are straight ahead from the desk, with general stacks and group study tables behind them.",
+              "zh": "服务台正前方为检索电脑，后方为普通书架和小组学习区。"
+            }
+          },
+          {
+            "x": 55,
+            "y": 158,
+            "w": 240,
+            "h": 68,
+            "fill": "#fef3c7",
+            "stroke": "#d97706",
+            "textColor": "#92400e",
+            "subColor": "#78350f",
+            "label": {
+              "ja": "★ 総合カウンター（現在地）",
+              "easy-ja": "★ カウンター（いまここ）",
+              "en": "★ Service Desk (You are here)",
+              "zh": "★ 综合服务台（当前位置）"
+            },
+            "sub": {
+              "ja": "貸出・返却・レファレンス",
+              "easy-ja": "かりる・かえす・しつもん",
+              "en": "Borrow, return & inquiries",
+              "zh": "借阅・归还・咨询"
+            },
+            "id": "lib-room-desk",
+            "isCurrent": true,
+            "directions": {
+              "ja": "こちらが現在地（1階 総合カウンター）です。貸出・返却・資料探しのご相談を承ります。",
+              "easy-ja": "ここが いま いる ばしょ（カウンター）です。ほん を かりる・かえす・さがす ことができます。",
+              "en": "You are here at the 1F Service Desk. Ask us for borrowing, returns, or finding materials.",
+              "zh": "您目前位于1楼综合服务台，可办理借还书及资料查询。"
+            }
+          }
+        ]
+      },
+      {
+        "x": 380,
+        "y": 35,
+        "w": 225,
+        "h": 210,
+        "fill": "#dcfce7",
+        "stroke": "#16a34a",
+        "titleColor": "#14532d",
+        "title": {
+          "ja": "2階（静寂・設備）",
+          "easy-ja": "2かい（しずか・せつび）",
+          "en": "2F (Quiet Area & Facilities)",
+          "zh": "2楼（安静区与设施）"
+        },
+        "rooms": [
+          {
+            "x": 400,
+            "y": 82,
+            "w": 185,
+            "h": 62,
+            "fill": "#ffffff",
+            "stroke": "#22c55e",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "静寂閲覧室・電源席",
+              "easy-ja": "しずかな せき・コンセント",
+              "en": "Quiet Study & Power Seats",
+              "zh": "安静自习室与电源座"
+            },
+            "sub": {
+              "ja": "会話・通話はご遠慮ください",
+              "easy-ja": "しずかに つかってください",
+              "en": "Silent zone only",
+              "zh": "请保持安静"
+            },
+            "id": "lib-room-quiet",
+            "directions": {
+              "ja": "エレベーターまたは階段で2階へ上がってください。窓側に電源付き座席があります（会話禁止）。",
+              "easy-ja": "エレベーター・かいだん で 2かい へ いってください。まどがわ に コンセント が あります。",
+              "en": "Go up to the 2nd floor by elevator or stairs. Power outlets are along the window seats (silent area).",
+              "zh": "请乘电梯或走楼梯上2楼，靠窗座位配有电源插座（请保持安静）。"
+            }
+          },
+          {
+            "x": 400,
+            "y": 158,
+            "w": 185,
+            "h": 68,
+            "fill": "#ffffff",
+            "stroke": "#22c55e",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "エレベーター・多目的トイレ",
+              "easy-ja": "エレベーター・トイレ",
+              "en": "Elevator & Restrooms",
+              "zh": "电梯与无障碍洗手间"
+            },
+            "sub": {
+              "ja": "1階・2階どちらも利用可",
+              "easy-ja": "1かい・2かい に あります",
+              "en": "Available on both floors",
+              "zh": "1楼与2楼均有"
+            },
+            "id": "lib-room-facility",
+            "directions": {
+              "ja": "カウンター左手奥にエレベーターと多目的トイレがあります。2階の同じ位置にもトイレがあります。",
+              "easy-ja": "カウンター の ひだりおく に エレベーター と トイレ が あります。",
+              "en": "The elevator and accessible restroom are to the back left of the desk, and also on the 2nd floor.",
+              "zh": "电梯和无障碍洗手间位于服务台左后方，2楼同位置也设有洗手间。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "shortDesc": {
+    "ja": "本の貸出・返却・閲覧室・Wi-Fiの案内",
+    "en": "Book borrowing, returns, study rooms & Wi-Fi"
+  }
+}

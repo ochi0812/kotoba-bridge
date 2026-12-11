@@ -3,188 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KOTOBA BRIDGE - 受付コミュニケーション支援</title>
+  <title>KOTOBA BRIDGE - ようこそ / Welcome</title>
   <link rel="stylesheet" href="./style.css" />
-  <script src="/microsoft-cognitiveservices-speech-sdk/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle.js"></script>
 </head>
-<body>
-  <header class="app-header">
-    <div class="brand">
-      <h1>KOTOBA BRIDGE</h1>
-      <span class="subtitle">確認できる安心の受付サポート（プロトタイプ）</span>
-    </div>
+<body class="font-size-normal">
+  <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
 
-    <div class="header-controls">
-      <label class="lang-select">
-        <span>表示言語:</span>
-        <select id="languageSelect" aria-label="表示言語を選択">
-          <option value="ja">日本語（標準字幕）</option>
-          <option value="easy-ja">やさしい日本語（ふりがな）</option>
-          <option value="en">English（英語）</option>
-          <option value="zh">简体中文（中国語）</option>
+  <main class="welcome-shell">
+    <header class="welcome-hero">
+      <span class="welcome-kicker">KOTOBA BRIDGE｜確認できる安心の受付サポート</span>
+      <h1>ことばを えらんでください</h1>
+      <p class="welcome-sub-multi">言語を選択してください ／ Please choose your language ／ 请选择语言</p>
+      <p class="welcome-privacy-pill">🔒 お名前などの個人情報入力・録音保存は不要です</p>
+    </header>
+
+    <!-- 2×2 の巨大な言語選択カード（タップするだけで受付画面へ進む） -->
+    <section class="lang-hero-grid" aria-label="表示言語を選択">
+      <button type="button" class="lang-hero-card" data-start-lang="ja">
+        <div class="lang-hero-top">
+          <span class="lang-hero-badge">標準字幕</span>
+          <span class="lang-hero-arrow" aria-hidden="true">→</span>
+        </div>
+        <span class="lang-hero-title">日本語</span>
+        <span class="lang-hero-desc">大きな文字の字幕とカードでご案内します</span>
+      </button>
+
+      <button type="button" class="lang-hero-card" data-start-lang="easy-ja">
+        <div class="lang-hero-top">
+          <span class="lang-hero-badge">ふりがな・ゆっくり</span>
+          <span class="lang-hero-arrow" aria-hidden="true">→</span>
+        </div>
+        <span class="lang-hero-title">やさしい<ruby>日本語<rt>にほんご</rt></ruby></span>
+        <span class="lang-hero-desc">かんたんな ことば と ふりがな で みせます</span>
+      </button>
+
+      <button type="button" class="lang-hero-card" data-start-lang="en">
+        <div class="lang-hero-top">
+          <span class="lang-hero-badge">English</span>
+          <span class="lang-hero-arrow" aria-hidden="true">→</span>
+        </div>
+        <span class="lang-hero-title">English</span>
+        <span class="lang-hero-desc">Translated captions, tap cards, and floor map</span>
+      </button>
+
+      <button type="button" class="lang-hero-card" data-start-lang="zh">
+        <div class="lang-hero-top">
+          <span class="lang-hero-badge">简体中文</span>
+          <span class="lang-hero-arrow" aria-hidden="true">→</span>
+        </div>
+        <span class="lang-hero-title">简体中文</span>
+        <span class="lang-hero-desc">提供中文字幕、快捷回复卡片和楼层导览图</span>
+      </button>
+    </section>
+
+    <!-- 受付担当者用の控えめなクイックバー -->
+    <footer class="welcome-staff-bar" aria-label="受付担当者向けメニュー">
+      <div class="welcome-facility-info">
+        <span>現在の受付場所：</span>
+        <select id="welcomePresetSelect" class="form-select" style="width:auto;" aria-label="受付施設を選択">
+          <option value="opencampus">🏫 オープンキャンパス受付</option>
+          <option value="library">📚 図書館カウンター受付</option>
+          <option value="event">🎪 学園祭・地域イベント受付</option>
         </select>
-      </label>
-
-      <button id="faceToFaceBtn" type="button" class="btn btn-secondary" aria-pressed="false">
-        対面モード: OFF
-      </button>
-
-      <button id="openMapBtn" type="button" class="btn btn-accent">
-        案内地図を見る
-      </button>
-
-      <button id="ttsToggleBtn" type="button" class="btn btn-secondary" aria-pressed="true">
-        読み上げ: ON
-      </button>
-
-      <button id="offlineToggleBtn" type="button" class="btn btn-warning" aria-pressed="false">
-        通信不調モード: OFF
-      </button>
-    </div>
-  </header>
-
-  <div id="statusBanner" class="status-banner" role="status">
-    状態を確認中...（個人情報入力は不要です）
-  </div>
-
-  <main class="main-grid">
-    <!-- 左：字幕・翻訳・重要事項照合エリア -->
-    <section class="panel caption-panel" aria-label="案内字幕と重要事項">
-      <div class="panel-header">
-        <h2>案内字幕・翻訳表示</h2>
-        <span id="verifyBadge" class="badge badge-neutral">要確認（照合待ち）</span>
       </div>
 
-      <!-- 対面モード時に来訪者側へ向けて180度反転する字幕エリア -->
-      <div id="visitorCaptionArea" class="caption-box rotatable-visitor-area">
-        <div class="caption-top-row">
-          <p class="caption-label">来訪者向け表示メッセージ</p>
-          <span class="visitor-tag">来訪者画面</span>
-        </div>
-        <p id="mainCaption" class="main-caption" tabindex="0">
-          言語を選択するか、定型案内・音声入力から案内を開始してください。
-        </p>
-        <p id="subCaption" class="sub-caption"></p>
+      <div class="welcome-staff-actions">
+        <a href="./map.html" class="btn btn-outline">🗺️ 案内地図だけ見る</a>
+        <a href="./settings.html" class="btn btn-secondary">⚙ 設定・使い方・検証ログ</a>
       </div>
-
-      <div class="verification-box">
-        <h3>重要事項の照合（自動変換のまま確定しません）</h3>
-        <div class="verify-grid">
-          <label>
-            時刻
-            <input id="infoTime" type="text" placeholder="例: 10:30" />
-          </label>
-          <label>
-            場所・会場
-            <input id="infoPlace" type="text" placeholder="例: 1号館 2階" />
-          </label>
-          <label>
-            持ち物・費用等
-            <input id="infoNote" type="text" placeholder="例: パンフレット・無料" />
-          </label>
-        </div>
-        <div class="verify-actions">
-          <button id="confirmInfoBtn" type="button" class="btn btn-primary">
-            原文と照合して確定・提示
-          </button>
-          <button id="speakBtn" type="button" class="btn btn-secondary">
-            音声で読み上げる
-          </button>
-        </div>
-      </div>
-
-      <div class="staff-input-box">
-        <h3>受付担当者 入力・マイク案内</h3>
-        <div class="input-row">
-          <input
-            id="staffTextInput"
-            type="text"
-            placeholder="案内文を入力（例: 集合時間は10時30分、会場は1号館2階です）"
-          />
-          <button id="sendTextBtn" type="button" class="btn btn-primary">表示する</button>
-          <button id="micBtn" type="button" class="btn btn-accent">マイク開始</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 右：定型案内カード＆来訪者確認カード -->
-    <section class="panel cards-panel" aria-label="定型案内と確認カード">
-      <!-- 対面モード時に来訪者側へ向けて180度反転する確認カードエリア -->
-      <div id="visitorCardArea" class="card-section visitor-confirm-section rotatable-visitor-area">
-        <div class="caption-top-row">
-          <h2>来訪者 確認カード（タップで意思表示）</h2>
-          <span class="visitor-tag">来訪者操作</span>
-        </div>
-        <div id="visitorCards" class="card-grid"></div>
-        <div id="visitorResponseBox" class="response-box" aria-live="polite">
-          来訪者の選択状況：まだ選択されていません
-        </div>
-      </div>
-
-      <div class="card-section">
-        <h2>受付担当者用 定型案内カード（通信不調時も利用可）</h2>
-        <div id="presetCards" class="card-grid"></div>
-      </div>
-    </section>
+    </footer>
   </main>
 
-  <!-- 案内地図モーダル -->
-  <div id="mapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="mapModalTitle">🗺️ 学内案内マップ（オープンキャンパス会場）</h2>
-        <button id="closeMapBtn" type="button" class="btn btn-secondary">閉じる ✕</button>
-      </div>
-
-      <p id="mapGuideText" class="map-guide-text">
-        現在地は【総合受付（1号館1階）】です。体験授業の会場は階段・エレベーターで2階へお進みください。
-      </p>
-
-      <div class="map-diagram" aria-label="1号館と2号館の簡易フロア案内図">
-        <svg viewBox="0 0 640 280" width="100%" height="auto" role="img">
-          <rect x="10" y="10" width="620" height="260" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
-
-          <!-- 1号館エリア -->
-          <rect x="35" y="35" width="280" height="210" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5" />
-          <text x="55" y="65" font-size="18" font-weight="bold" fill="#1e3a8a">1号館（メイン会場）</text>
-
-          <rect x="55" y="82" width="240" height="62" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" />
-          <text x="70" y="110" font-size="15" font-weight="bold" fill="#0f172a">2階：体験授業・説明会会場</text>
-          <text x="70" y="132" font-size="13" fill="#334155">集合場所（10:30開始）</text>
-
-          <rect x="55" y="158" width="240" height="68" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
-          <text x="70" y="186" font-size="15" font-weight="bold" fill="#92400e">★ 1階：総合受付（現在地）</text>
-          <text x="70" y="208" font-size="13" fill="#78350f">エレベーター・階段は右手奥</text>
-
-          <!-- 通路矢印 -->
-          <line x1="315" y1="140" x2="365" y2="140" stroke="#0f172a" stroke-width="3" stroke-dasharray="6,4" />
-          <polygon points="365,133 378,140 365,147" fill="#0f172a" />
-
-          <!-- 2号館エリア -->
-          <rect x="380" y="35" width="225" height="210" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5" />
-          <text x="400" y="65" font-size="18" font-weight="bold" fill="#14532d">2号館（相談・休憩）</text>
-
-          <rect x="400" y="82" width="185" height="62" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="2" />
-          <text x="412" y="110" font-size="14" font-weight="bold" fill="#0f172a">1階：個別相談コーナー</text>
-          <text x="412" y="132" font-size="12" fill="#334155">入試・学生生活の質問</text>
-
-          <rect x="400" y="158" width="185" height="68" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="2" />
-          <text x="412" y="186" font-size="14" font-weight="bold" fill="#0f172a">休憩スペース・お手洗い</text>
-          <text x="412" y="208" font-size="12" fill="#334155">バリアフリートイレあり</text>
-        </svg>
-      </div>
-
-      <div class="modal-actions">
-        <button id="speakMapBtn" type="button" class="btn btn-primary">
-          地図の案内を読み上げる
-        </button>
-        <button id="closeMapBottomBtn" type="button" class="btn btn-secondary">
-          画面に戻る
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script src="./app.js"></script>
+  <script src="./common.js"></script>
+  <script src="./welcome.js"></script>
 </body>
 </html>

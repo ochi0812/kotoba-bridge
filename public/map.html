@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>案内地図 - KOTOBA BRIDGE</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="/microsoft-cognitiveservices-speech-sdk/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle.js"></script>
+</head>
+<body class="font-size-normal">
+  <header class="app-header">
+    <div class="header-left">
+      <a href="./index.html" class="brand-link">KOTOBA BRIDGE</a>
+      <nav class="page-nav" aria-label="ページ切替">
+        <a href="./index.html" class="nav-link">🏠 言語選択</a>
+        <a href="./reception.html" class="nav-link">💬 受付案内</a>
+        <a href="./map.html" class="nav-link active" aria-current="page">🗺️ 案内地図</a>
+        <a href="./settings.html" class="nav-link">⚙ 設定・検証</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-pills" role="group" aria-label="表示言語">
+        <button type="button" class="lang-pill" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-pill" data-lang="easy-ja" aria-pressed="false">やさしい日本語</button>
+        <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-pill" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button id="faceToFaceBtn" type="button" class="btn btn-outline" aria-pressed="false">🔄 対面</button>
+      <a href="./reception.html" class="btn btn-primary">← 受付案内へ戻る</a>
+    </div>
+  </header>
+
+  <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <main class="page-container">
+    <section class="map-page-card rotatable-surface" aria-label="インタラクティブ案内地図">
+      <div class="map-head-row">
+        <h1 id="mapTitle">🗺️ 施設案内マップ</h1>
+        <button id="speakOverallBtn" type="button" class="btn btn-outline">🔊 全体の案内を読み上げる</button>
+      </div>
+
+      <p id="mapGuideText" class="callout-box"></p>
+
+      <p id="tapRoomHint" class="muted-note">地図内のエリアをタップすると、現在地からの行き方を表示・読み上げします。</p>
+
+      <!-- 行き先クイック選択チップ -->
+      <div id="roomChipRow" class="room-chip-row" role="group" aria-label="行き先を選択"></div>
+
+      <!-- クリックできる大きなフロアSVGマップ -->
+      <div id="mapDiagramStage" class="map-diagram-stage" aria-label="フロア案内図"></div>
+
+      <!-- 選択した場所の現在地からの行き方パネル -->
+      <div id="directionsPanel" class="directions-panel" aria-live="polite">
+        <div class="directions-panel-top">
+          <span id="directionsKicker" class="directions-kicker">現在地からの行き方</span>
+          <button id="speakDirectionsBtn" type="button" class="btn-dark btn-dark-accent">
+            🔊 この行き方を読み上げる
+          </button>
+        </div>
+        <h2 id="directionsRoomName" class="directions-room-name">-</h2>
+        <p id="directionsBody" class="directions-body">-</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./common.js"></script>
+  <script src="./map.js"></script>
+</body>
+</html>

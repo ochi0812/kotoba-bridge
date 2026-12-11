@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>受付案内 - KOTOBA BRIDGE</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script defer src="/microsoft-cognitiveservices-speech-sdk/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle.js"></script>
+</head>
+<body class="font-size-normal">
+  <header class="app-header">
+    <div class="header-left">
+      <a href="./index.html" class="brand-link" title="言語選択画面へ戻る">KOTOBA BRIDGE</a>
+      <nav class="page-nav" aria-label="ページ切替">
+        <a href="./index.html" class="nav-link">🏠 言語選択</a>
+        <a href="./reception.html" class="nav-link active" aria-current="page">💬 受付案内</a>
+        <a href="./map.html" class="nav-link">🗺️ 案内地図</a>
+        <a href="./settings.html" class="nav-link">⚙ 設定・検証</a>
+      </nav>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-pills" role="group" aria-label="表示言語">
+        <button type="button" class="lang-pill" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" class="lang-pill" data-lang="easy-ja" aria-pressed="false">やさしい日本語</button>
+        <button type="button" class="lang-pill" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" class="lang-pill" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <button id="faceToFaceBtn" type="button" class="btn btn-outline" aria-pressed="false">🔄 対面</button>
+      <button id="nextVisitorBtn" type="button" class="btn btn-secondary" title="表示をクリアして次の来訪者を迎える">
+        ↺ 次の来訪者
+      </button>
+    </div>
+  </header>
+
+  <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <main class="page-container">
+    <!-- ======================================================
+         【上半分】来訪者画面（対面モードで180度反転）
+         ====================================================== -->
+    <section id="visitorZone" class="visitor-zone" aria-label="来訪者が見る・操作する画面">
+      <div class="zone-top-bar">
+        <div class="zone-top-left">
+          <span class="zone-badge zone-badge-visitor">来訪者画面</span>
+          <span id="verifyBadge" class="status-chip chip-idle" aria-live="polite">案内待機中</span>
+        </div>
+        <div class="zone-top-right">
+          <button id="speakBtn" type="button" class="btn-dark" title="現在の案内を音声で読み上げる">
+            🔊 読み上げ
+          </button>
+          <a href="./map.html" class="btn-dark btn-dark-accent">
+            🗺️ 案内地図を開く
+          </a>
+        </div>
+      </div>
+
+      <div class="caption-stage">
+        <div id="emptyStageGuide" class="empty-stage-guide">
+          下の「🎤 話して案内」または「📌 定型カード」から案内を送ると、ここに大きな文字と翻訳が表示されます。
+        </div>
+
+        <p id="mainCaption" class="main-caption hidden" tabindex="0"></p>
+        <p id="subCaption" class="sub-caption hidden"></p>
+
+        <!-- 重要事項の視覚サマリーカード -->
+        <div id="keyInfoSummary" class="key-info-summary hidden" aria-label="重要事項サマリー">
+          <div class="key-info-item" id="summaryTimeWrap">
+            <span class="key-info-label" id="summaryTimeLabel">🕒 時刻</span>
+            <strong class="key-info-value" id="summaryTimeVal">-</strong>
+          </div>
+          <div class="key-info-item" id="summaryPlaceWrap">
+            <span class="key-info-label" id="summaryPlaceLabel">📍 場所・会場</span>
+            <strong class="key-info-value" id="summaryPlaceVal">-</strong>
+          </div>
+          <div class="key-info-item" id="summaryNoteWrap">
+            <span class="key-info-label" id="summaryNoteLabel">🎒 持ち物・費用等</span>
+            <strong class="key-info-value" id="summaryNoteVal">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="visitor-actions-area">
+        <p id="visitorPromptLabel" class="visitor-prompt-label">当てはまるボタンをタップしてください</p>
+        <div id="visitorCards" class="visitor-card-row"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         【中央】来訪者の返答バー（常に正立・担当者が見やすい）
+         ====================================================== -->
+    <div id="visitorResponseBar" class="response-bar" role="status" aria-live="polite">
+      <div>
+        <span>来訪者の返答：</span>
+        <span id="visitorResponseText">まだタップされていません</span>
+      </div>
+      <span id="headerPresetLabel" class="muted-note">🏫 オープンキャンパス受付</span>
+    </div>
+
+    <!-- ======================================================
+         【下半分】受付担当者の操作パネル（3タブで広々スッキリ）
+         ====================================================== -->
+    <section class="staff-zone" aria-label="受付担当者の操作">
+      <div class="staff-top-row">
+        <span class="zone-badge zone-badge-staff">受付担当者の操作</span>
+        <span class="muted-note">🔒 音声・書き起こし・個人情報は保存しません</span>
+      </div>
+
+      <!-- 3タブ切替で1画面の詰め込みを完全解消 -->
+      <div class="staff-tabs" role="tablist" aria-label="案内方法の切り替え">
+        <button type="button" class="staff-tab active" role="tab" aria-selected="true" data-tab="presets">
+          📌 定型カードから選ぶ <span id="presetCountBadge" class="muted-note"></span>
+        </button>
+        <button type="button" class="staff-tab" role="tab" aria-selected="false" data-tab="speak">
+          🎤 マイク・文字で案内
+        </button>
+        <button type="button" class="staff-tab" role="tab" aria-selected="false" data-tab="verify">
+          ✓ 日時・場所を照合する
+          <span id="verifyTabDot" class="tab-dot hidden">候補あり</span>
+        </button>
+      </div>
+
+      <!-- タブ1：定型カード（初期表示：初めてでもワンタップで試せる！） -->
+      <div id="panel-presets" class="staff-tab-panel" role="tabpanel">
+        <p class="muted-note">よく使う案内をタップするだけで、翻訳・ふりがな・読み上げ・重要事項をまとめて表示します（オフラインでも利用可能）。</p>
+        <div id="presetCards" class="preset-card-grid"></div>
+      </div>
+
+      <!-- タブ2：マイク・文字入力 -->
+      <div id="panel-speak" class="staff-tab-panel hidden" role="tabpanel">
+        <p class="muted-note">マイクで話すか文字を入力して Enter を押すと、上の来訪者画面に大きく字幕・翻訳を表示します。</p>
+        <div class="staff-input-row">
+          <button id="micBtn" type="button" class="btn btn-mic">🎤 話して案内</button>
+          <input
+            id="staffTextInput"
+            type="text"
+            placeholder="案内文を入力して Enter（例: 集合時間は10時30分、会場は1号館2階です）"
+            aria-label="受付担当者の案内文"
+          />
+          <button id="sendTextBtn" type="button" class="btn btn-primary btn-lg">表示する</button>
+        </div>
+
+        <!-- 発話から重要事項を検出したときに出るワンクリック誘導 -->
+        <div id="detectCallout" class="detect-callout hidden">
+          <span>✨ 時刻・場所・費用などの候補を検出しました。自動変換のまま確定せず照合してください。</span>
+          <button id="jumpToVerifyBtn" type="button" class="btn btn-warning">照合タブで確認する →</button>
+        </div>
+      </div>
+
+      <!-- タブ3：重要事項の照合 -->
+      <div id="panel-verify" class="staff-tab-panel hidden" role="tabpanel">
+        <p class="muted-note">
+          自動認識・翻訳の誤りを防ぐため、日時・場所・持ち物／費用は担当者が原文と照合してから確定します。確定すると選択言語で大きくカード提示されます。
+        </p>
+        <div class="verify-grid">
+          <label>
+            🕒 時刻
+            <input id="infoTime" type="text" placeholder="例: 10:30" />
+          </label>
+          <label>
+            📍 場所・会場
+            <input id="infoPlace" type="text" placeholder="例: 1号館 2階" />
+          </label>
+          <label>
+            🎒 持ち物・費用等
+            <input id="infoNote" type="text" placeholder="例: パンフレット・無料" />
+          </label>
+        </div>
+        <div class="verify-actions">
+          <button id="confirmInfoBtn" type="button" class="btn btn-success btn-lg">
+            ✓ 原文と照合して確定・大きく提示
+          </button>
+          <button id="clearInfoBtn" type="button" class="btn btn-outline">
+            入力をクリア
+          </button>
+        </div>
+      </div>
+
+      <p class="muted-note">
+        ※ AI翻訳・音声認識結果は参考情報です。緊急対応や法的判断には使用しないでください。
+      </p>
+    </section>
+  </main>
+
+  <script src="./common.js"></script>
+  <script src="./reception.js"></script>
+</body>
+</html>

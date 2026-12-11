@@ -1,0 +1,315 @@
+{
+  "id": "opencampus",
+  "icon": "🏫",
+  "name": {
+    "ja": "オープンキャンパス受付",
+    "easy-ja": "オープンキャンパス うけつけ",
+    "en": "Open Campus Reception",
+    "zh": "校园开放日接待处"
+  },
+  "placeholders": {
+    "time": "例: 10:30",
+    "place": "例: 1号館 2階",
+    "note": "例: パンフレット・参加無料",
+    "staffInput": "案内文を入力（例: 集合時間は10時30分、会場は1号館2階です）"
+  },
+  "presetGuides": [
+    {
+      "id": "oc-checkin-done",
+      "icon": "✅",
+      "title": "受付完了・次の案内へ",
+      "ja": "受付は完了しました。次の案内場所へお進みください。",
+      "easy-ja": "うけつけは おわりました。つぎの ばしょへ いってください。",
+      "easy-ja-html": "<ruby>受付<rt>うけつけ</rt></ruby>は おわりました。<ruby>次<rt>つぎ</rt></ruby>の <ruby>場所<rt>ばしょ</rt></ruby>へ いってください。",
+      "en": "Check-in is complete. Please proceed to the next location.",
+      "zh": "报到已完成，请前往下一个引导地点。",
+      "verify": {
+        "time": "受付完了",
+        "place": "1号館 2階（体験授業会場）",
+        "note": "パンフレットをお持ちください"
+      }
+    },
+    {
+      "id": "oc-time-place",
+      "icon": "📍",
+      "title": "集合時刻と会場案内",
+      "ja": "集合時間は10時30分、会場は1号館2階です。",
+      "easy-ja": "あつまる じかんは 10じ30ぷん です。ばしょは 1ごうかん の 2かい です。",
+      "easy-ja-html": "<ruby>集<rt>あつ</rt></ruby>まる <ruby>時間<rt>じかん</rt></ruby>は 10<ruby>時<rt>じ</rt></ruby>30<ruby>分<rt>ぷん</rt></ruby> です。<ruby>場所<rt>ばしょ</rt></ruby>は 1<ruby>号館<rt>ごうかん</rt></ruby> の 2<ruby>階<rt>かい</rt></ruby> です。",
+      "en": "Gathering time is 10:30 AM, and the venue is Building 1, 2nd Floor.",
+      "zh": "集合时间为10点30分，会场在1号楼2楼。",
+      "verify": {
+        "time": "10:30",
+        "place": "1号館 2階",
+        "note": "5分前までにお越しください"
+      }
+    },
+    {
+      "id": "oc-belongings",
+      "icon": "🎒",
+      "title": "持ち物・参加費のご案内",
+      "ja": "参加は無料です。パンフレットと飲み物をお持ちください。",
+      "easy-ja": "おかねは いりません（0えん）。パンフレット と のみもの を もって きてください。",
+      "easy-ja-html": "お<ruby>金<rt>かね</rt></ruby>は いりません（0えん）。パンフレット と <ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby> を <ruby>持<rt>も</rt></ruby>って きてください。",
+      "en": "Participation is free. Please bring the pamphlet and a drink.",
+      "zh": "参加免费。请携带宣传册和饮料。",
+      "verify": {
+        "time": "",
+        "place": "",
+        "note": "参加無料・パンフレット・飲み物"
+      }
+    },
+    {
+      "id": "oc-consultation",
+      "icon": "💬",
+      "title": "個別相談・休憩スペース",
+      "ja": "個別相談と休憩スペースは2号館1階にあります。いつでもご利用いただけます。",
+      "easy-ja": "そうだん ばしょ と やすむ ばしょは 2ごうかん 1かい です。いつでも つかえます。",
+      "easy-ja-html": "<ruby>相談<rt>そうだん</rt></ruby> <ruby>場所<rt>ばしょ</rt></ruby> と <ruby>休<rt>やす</rt></ruby>む <ruby>場所<rt>ばしょ</rt></ruby>は 2<ruby>号館<rt>ごうかん</rt></ruby> 1<ruby>階<rt>かい</rt></ruby> です。いつでも つかえます。",
+      "en": "Individual consultations and the rest area are on the 1st floor of Building 2. Feel free to use them anytime.",
+      "zh": "个别咨询处和休息区在2号楼1楼，随时可以使用。",
+      "verify": {
+        "time": "随時受付",
+        "place": "2号館 1階",
+        "note": "予約不要・無料"
+      }
+    },
+    {
+      "id": "oc-elevator-toilet",
+      "icon": "♿",
+      "title": "エレベーター・お手洗い",
+      "ja": "エレベーターは受付の右手奥です。バリアフリートイレは2号館1階にあります。",
+      "easy-ja": "エレベーターは うけつけの みぎおく です。だれでも つかえる トイレは 2ごうかん 1かい です。",
+      "easy-ja-html": "エレベーターは <ruby>受付<rt>うけつけ</rt></ruby>の <ruby>右奥<rt>みぎおく</rt></ruby> です。だれでも つかえる トイレは 2<ruby>号館<rt>ごうかん</rt></ruby> 1<ruby>階<rt>かい</rt></ruby> です。",
+      "en": "The elevator is to the right behind the reception desk. The accessible restroom is on the 1st floor of Building 2.",
+      "zh": "电梯在接待处右后方。无障碍洗手间在2号楼1楼。",
+      "verify": {
+        "time": "",
+        "place": "エレベーター：1号館右手奥 / 多目的トイレ：2号館1階",
+        "note": ""
+      }
+    },
+    {
+      "id": "oc-wait",
+      "icon": "⏳",
+      "title": "少々お待ちください",
+      "ja": "確認いたしますので、こちらで少々お待ちください。",
+      "easy-ja": "しらべますので、ここで すこし まってください。",
+      "easy-ja-html": "<ruby>調<rt>しら</rt></ruby>べますので、ここで すこし <ruby>待<rt>ま</rt></ruby>ってください。",
+      "en": "I will check for you. Please wait here for a moment.",
+      "zh": "我为您确认一下，请在这里稍等片刻。"
+    }
+  ],
+  "visitorCards": [
+    {
+      "id": "understood",
+      "icon": "👍",
+      "ja": "わかりました",
+      "easy-ja": "わかりました",
+      "easy-ja-html": "わかりました",
+      "en": "I understand",
+      "zh": "我明白了"
+    },
+    {
+      "id": "repeat",
+      "icon": "🔁",
+      "ja": "もう一度お願いします",
+      "easy-ja": "もういちど おねがいします",
+      "easy-ja-html": "もう<ruby>一度<rt>いちど</rt></ruby> お<ruby>願<rt>ねが</rt></ruby>いします",
+      "en": "Please say it again",
+      "zh": "请再说一遍",
+      "isRepeatRequest": true
+    },
+    {
+      "id": "slower",
+      "icon": "🐢",
+      "ja": "ゆっくり・短い文でお願いします",
+      "easy-ja": "ゆっくり みじかく はなしてください",
+      "easy-ja-html": "ゆっくり <ruby>短<rt>みじか</rt></ruby>く <ruby>話<rt>はな</rt></ruby>してください",
+      "en": "Please speak slowly in short sentences",
+      "zh": "请说慢一点，用简短的句子",
+      "isRepeatRequest": true
+    },
+    {
+      "id": "where-next",
+      "icon": "🗺️",
+      "ja": "次に行く場所を確認したい（地図）",
+      "easy-ja": "つぎに いく ばしょを みたい（ちず）",
+      "easy-ja-html": "<ruby>次<rt>つぎ</rt></ruby>に <ruby>行<rt>い</rt></ruby>く <ruby>場所<rt>ばしょ</rt></ruby>を <ruby>見<rt>み</rt></ruby>たい（<ruby>地図<rt>ちず</rt></ruby>）",
+      "en": "Where do I go next? (Map)",
+      "zh": "我想确认下一个去哪里（地图）",
+      "opensMap": true
+    }
+  ],
+  "map": {
+    "title": {
+      "ja": "🗺️ 学内案内マップ（オープンキャンパス会場）",
+      "easy-ja": "🗺️ がっこう の ちず（オープンキャンパス）",
+      "en": "🗺️ Campus Guide Map (Open Campus)",
+      "zh": "🗺️ 校内导览地图（校园开放日）"
+    },
+    "guideText": {
+      "ja": "現在地は【総合受付（1号館1階）】です。体験授業の会場は階段・エレベーターで2階へお進みください。",
+      "easy-ja": "いま いる ところは【1ごうかん 1かい の うけつけ】です。たいけんじゅぎょう は 2かい に いきます。",
+      "en": "You are here: [Main Reception, Building 1, 1st Floor]. Please take the stairs or elevator to the 2nd floor for the trial lesson.",
+      "zh": "您现在的位置是【1号楼1楼 综合接待处】。体验课程会场请乘电梯或走楼梯前往2楼。"
+    },
+    "zones": [
+      {
+        "x": 35,
+        "y": 35,
+        "w": 280,
+        "h": 210,
+        "fill": "#dbeafe",
+        "stroke": "#2563eb",
+        "titleColor": "#1e3a8a",
+        "title": {
+          "ja": "1号館（メイン会場）",
+          "easy-ja": "1ごうかん（メイン）",
+          "en": "Building 1 (Main Venue)",
+          "zh": "1号楼（主会场）"
+        },
+        "rooms": [
+          {
+            "x": 55,
+            "y": 82,
+            "w": 240,
+            "h": 62,
+            "fill": "#ffffff",
+            "stroke": "#3b82f6",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "2階：体験授業・説明会会場",
+              "easy-ja": "2かい：たいけんじゅぎょう",
+              "en": "2F: Trial Lesson & Briefing",
+              "zh": "2楼：体验课程与说明会"
+            },
+            "sub": {
+              "ja": "集合場所（10:30開始）",
+              "easy-ja": "あつまる ばしょ（10:30）",
+              "en": "Gathering point (Starts 10:30)",
+              "zh": "集合地点（10:30开始）"
+            },
+            "id": "oc-room-2f",
+            "directions": {
+              "ja": "総合受付の右手奥にある階段またはエレベーターで2階へ上がり、正面の教室です。",
+              "easy-ja": "うけつけ の みぎおく の かいだん・エレベーター で 2かい へ いってください。まえ の きょうしつ です。",
+              "en": "Take the stairs or elevator at the back right of reception to the 2nd floor. The room is straight ahead.",
+              "zh": "请从接待处右后方的楼梯或电梯上2楼，正前方的教室即是会场。"
+            }
+          },
+          {
+            "x": 55,
+            "y": 158,
+            "w": 240,
+            "h": 68,
+            "fill": "#fef3c7",
+            "stroke": "#d97706",
+            "textColor": "#92400e",
+            "subColor": "#78350f",
+            "label": {
+              "ja": "★ 1階：総合受付（現在地）",
+              "easy-ja": "★ 1かい：うけつけ（いまここ）",
+              "en": "★ 1F: Main Reception (You are here)",
+              "zh": "★ 1楼：综合接待处（当前位置）"
+            },
+            "sub": {
+              "ja": "エレベーター・階段は右手奥",
+              "easy-ja": "エレベーターは みぎおく",
+              "en": "Elevator & stairs at back right",
+              "zh": "电梯和楼梯在右后方"
+            },
+            "id": "oc-room-1f",
+            "isCurrent": true,
+            "directions": {
+              "ja": "こちらが現在地（総合受付）です。パンフレット配布と参加確認を行っています。",
+              "easy-ja": "ここが いま いる ばしょ（うけつけ）です。パンフレット を わたしています。",
+              "en": "You are here at Main Reception. We handle check-in and pamphlet distribution.",
+              "zh": "您目前位于综合接待处，可在此办理报到并领取宣传册。"
+            }
+          }
+        ]
+      },
+      {
+        "x": 380,
+        "y": 35,
+        "w": 225,
+        "h": 210,
+        "fill": "#dcfce7",
+        "stroke": "#16a34a",
+        "titleColor": "#14532d",
+        "title": {
+          "ja": "2号館（相談・休憩）",
+          "easy-ja": "2ごうかん（そうだん・やすむ）",
+          "en": "Building 2 (Consult & Rest)",
+          "zh": "2号楼（咨询与休息）"
+        },
+        "rooms": [
+          {
+            "x": 400,
+            "y": 82,
+            "w": 185,
+            "h": 62,
+            "fill": "#ffffff",
+            "stroke": "#22c55e",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "1階：個別相談コーナー",
+              "easy-ja": "1かい：そうだんコーナー",
+              "en": "1F: Consultation Desk",
+              "zh": "1楼：个别咨询处"
+            },
+            "sub": {
+              "ja": "入試・学生生活の質問",
+              "easy-ja": "しつもん できます",
+              "en": "Admissions & student life",
+              "zh": "入学与校园生活咨询"
+            },
+            "id": "oc-room-consult",
+            "directions": {
+              "ja": "1号館を出て連絡通路を右へ進み、2号館に入ってすぐの1階コーナーです（予約不要・無料）。",
+              "easy-ja": "1ごうかん を でて みぎ の みち を いきます。2ごうかん の 1かい です。",
+              "en": "Exit Building 1, follow the walkway to the right into Building 2. The consultation desk is right on the 1st floor (free, no reservation needed).",
+              "zh": "走出1号楼沿右侧通道进入2号楼，1楼即是咨询区（免费，无需预约）。"
+            }
+          },
+          {
+            "x": 400,
+            "y": 158,
+            "w": 185,
+            "h": 68,
+            "fill": "#ffffff",
+            "stroke": "#22c55e",
+            "textColor": "#0f172a",
+            "subColor": "#334155",
+            "label": {
+              "ja": "休憩スペース・お手洗い",
+              "easy-ja": "やすむ ばしょ・トイレ",
+              "en": "Rest Area & Restrooms",
+              "zh": "休息区与洗手间"
+            },
+            "sub": {
+              "ja": "バリアフリートイレあり",
+              "easy-ja": "だれでもトイレ あり",
+              "en": "Accessible restroom available",
+              "zh": "设有无障碍洗手间"
+            },
+            "id": "oc-room-rest",
+            "directions": {
+              "ja": "2号館1階の個別相談コーナーの奥にあります。バリアフリートイレと休憩ベンチがあります。",
+              "easy-ja": "2ごうかん 1かい の おく に あります。だれでも つかえる トイレ と いす が あります。",
+              "en": "Located past the consultation desk on the 1st floor of Building 2. Accessible restrooms and seating are available.",
+              "zh": "位于2号楼1楼咨询区深处，设有无障碍洗手间和休息座椅。"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "shortDesc": {
+    "ja": "体験授業・説明会・個別相談の受付案内",
+    "en": "Trial lessons, briefings & consultations"
+  }
+}
